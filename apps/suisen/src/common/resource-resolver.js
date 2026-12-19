@@ -45,16 +45,18 @@ export function resolveEvent(value) {
   if (!value) return ''
   const name = String(value)
   if (name.startsWith('/')) return name
-  if (name.startsWith('sd')) return assetPath('sd', name) || knownPath(name)
-  return knownPath(name) || (name.startsWith('sd') ? assetPath('sd', name) : name.startsWith('ev') ? assetPath('ev', name) : name.startsWith('ch_') ? assetPath('overlay', name) : '')
+  const lower = name.toLowerCase()
+  if (lower.startsWith('sd')) return assetPath('sd', name) || knownPath(name)
+  return knownPath(name) || (lower.startsWith('sd') ? assetPath('sd', name) : lower.startsWith('ev') ? assetPath('ev', name) : lower.startsWith('ch_') ? assetPath('overlay', name) : '')
 }
 
 export function resolveCharacter(character, expression, costume, mapping = {}) {
   if (!character) return ''
   const name = String(character)
   if (name.startsWith('/')) return name
-  if (name.startsWith('sd')) return assetPath('sd', name)
-  if (name.startsWith('ev')) return assetPath('ev', name)
+  const lower = name.toLowerCase()
+  if (lower.startsWith('sd')) return assetPath('sd', name)
+  if (lower.startsWith('ev')) return assetPath('ev', name)
   const key = `${name}|${expression == null ? '' : expression}|${costume == null ? '' : costume}`
   // Character assets are keyed by the complete script tuple. Falling back to
   // a name-only asset can silently show the wrong costume or expression.
