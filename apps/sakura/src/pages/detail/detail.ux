@@ -85,7 +85,7 @@ export default {
     Img: '', backgroundMode: '', isCg: false, isFullScreenCg: false, cgGroup: '', cgSrc: '', currentEvent: '',
     showText: '', typingText: '', character: '', settings: DEFAULT_READER_SETTINGS, textSize: 22,
     textSmall: true, textMedium: false, textLarge: false,
-    stageSingleStyle: 'left: 0px', stageSingleBody: '', stageSingleFace: '', stageDuoLeftBody: '', stageDuoLeftFace: '', stageDuoRightBody: '', stageDuoRightFace: '', stageTrioLeftBody: '', stageTrioLeftFace: '', stageTrioCenterBody: '', stageTrioCenterFace: '', stageTrioRightBody: '', stageTrioRightFace: '', stageOverlayImage: '', sceneOverlayImage: '', centerOverlayImage: '', topRightOverlayImage: '',
+    stageSingleStyle: { left: '0px' }, stageSingleBody: '', stageSingleFace: '', stageDuoLeftBody: '', stageDuoLeftFace: '', stageDuoRightBody: '', stageDuoRightFace: '', stageTrioLeftBody: '', stageTrioLeftFace: '', stageTrioCenterBody: '', stageTrioCenterFace: '', stageTrioRightBody: '', stageTrioRightFace: '', stageOverlayImage: '', sceneOverlayImage: '', centerOverlayImage: '', topRightOverlayImage: '',
     currentBg: '', currentCharacters: null, currentSpeaker: '', fullText: '', autoPlay: false, autoPlayLabel: '自动播放：关', autoPlayTimer: 0,
     choices: [], dialogueVisible: false, showChoice: false, showEnd: false,
     chapter: 0, chapterLabel: '第1章', sceneProgress: '场景 1', menu: false, recovery: 0,
@@ -304,13 +304,13 @@ export default {
         const charName = String(this.currentCharacters[0][0] || '')
         if (Object.prototype.hasOwnProperty.call(spriteOffsets, charName)) singleOffset = Number(spriteOffsets[charName]) || 0
       }
-      this.stageSingleStyle = 'left: ' + singleOffset + 'px'
+      this.stageSingleStyle = { left: singleOffset + 'px' }
       this.applyStageLayout(this.stageLayout(imgs))
     } else this.clearStageCharacters()
   },
 
   clearStageCharacters() {
-    this.stageSingleStyle = 'left: 0px'
+    this.stageSingleStyle = { left: '0px' }
     this.applyStageLayout({ stageSingleBody: '', stageSingleFace: '', stageDuoLeftBody: '', stageDuoLeftFace: '', stageDuoRightBody: '', stageDuoRightFace: '', stageTrioLeftBody: '', stageTrioLeftFace: '', stageTrioCenterBody: '', stageTrioCenterFace: '', stageTrioRightBody: '', stageTrioRightFace: '' })
   },
 
