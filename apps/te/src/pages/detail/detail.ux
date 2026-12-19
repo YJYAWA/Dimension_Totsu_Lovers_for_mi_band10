@@ -9,7 +9,7 @@
       </scroll>
       <image id="bg-static" class="background" src="{{Img}}" if="{{Img && !backgroundMode && !isCg}}" @touchstart="blockBackgroundTouch" @touchmove="blockBackgroundTouch" @touchend="blockBackgroundTouch"></image>
       <image class="cg-image" src="{{Img}}" if="{{Img && isCg}}" @swipe="blockSystemBack"></image>
-      <div class="person-slot person-single" if="{{stageSingleBody && !isFullScreenCg}}" @swipe="blockSystemBack"><image class="person-layer" style="{{stageSingleStyle}}" src="{{stageSingleBody}}"></image><image class="person-layer" style="{{stageSingleStyle}}" src="{{stageSingleFace}}" if="{{stageSingleFace}}"></image></div>
+      <div class="person-slot person-single" if="{{stageSingleBody && !isFullScreenCg}}" @swipe="blockSystemBack"><image class="person-layer" src="{{stageSingleBody}}"></image><image class="person-layer" src="{{stageSingleFace}}" if="{{stageSingleFace}}"></image></div>
       <div class="person-slot person-duo-left" if="{{stageDuoLeftBody && !isFullScreenCg}}" @swipe="blockSystemBack"><image class="person-layer" src="{{stageDuoLeftBody}}"></image><image class="person-layer" src="{{stageDuoLeftFace}}" if="{{stageDuoLeftFace}}"></image></div>
       <div class="person-slot person-duo-right" if="{{stageDuoRightBody && !isFullScreenCg}}" @swipe="blockSystemBack"><image class="person-layer" src="{{stageDuoRightBody}}"></image><image class="person-layer" src="{{stageDuoRightFace}}" if="{{stageDuoRightFace}}"></image></div>
       <div class="person-slot person-trio-left" if="{{stageTrioLeftBody && !isFullScreenCg}}" @swipe="blockSystemBack"><image class="person-layer" src="{{stageTrioLeftBody}}"></image><image class="person-layer" src="{{stageTrioLeftFace}}" if="{{stageTrioLeftFace}}"></image></div>
@@ -75,7 +75,6 @@ import { runtimeData, loadRuntimeData, loadSceneAssets, clearSceneAssets } from 
 import { DEFAULT_READER_SETTINGS, normalizeReaderSettings, getAutoAdvanceDelay } from '../../common/reader-settings.js'
 import { toDisplayCharacterName } from '../../common/display-names.js'
 import engine from './scriptEngine.js'
-import spriteOffsets from '../../common/sprite-offsets.js'
 
 export default {
   ...engine,
@@ -85,7 +84,7 @@ export default {
     Img: '', backgroundMode: '', isCg: false, isFullScreenCg: false, cgGroup: '', cgSrc: '', currentEvent: '',
     showText: '', typingText: '', character: '', settings: DEFAULT_READER_SETTINGS, textSize: 22,
     textSmall: true, textMedium: false, textLarge: false,
-    stageSingleStyle: { left: '0px' }, stageSingleBody: '', stageSingleFace: '', stageDuoLeftBody: '', stageDuoLeftFace: '', stageDuoRightBody: '', stageDuoRightFace: '', stageTrioLeftBody: '', stageTrioLeftFace: '', stageTrioCenterBody: '', stageTrioCenterFace: '', stageTrioRightBody: '', stageTrioRightFace: '', stageOverlayImage: '', sceneOverlayImage: '', centerOverlayImage: '', topRightOverlayImage: '',
+    stageSingleBody: '', stageSingleFace: '', stageDuoLeftBody: '', stageDuoLeftFace: '', stageDuoRightBody: '', stageDuoRightFace: '', stageTrioLeftBody: '', stageTrioLeftFace: '', stageTrioCenterBody: '', stageTrioCenterFace: '', stageTrioRightBody: '', stageTrioRightFace: '', stageOverlayImage: '', sceneOverlayImage: '', centerOverlayImage: '', topRightOverlayImage: '',
     currentBg: '', currentCharacters: null, currentSpeaker: '', fullText: '', autoPlay: false, autoPlayLabel: '自动播放：关', autoPlayTimer: 0,
     choices: [], dialogueVisible: false, showChoice: false, showEnd: false,
     chapter: 0, chapterLabel: '第1章', sceneProgress: '场景 1', menu: false, recovery: 0,
@@ -299,18 +298,11 @@ export default {
         if (!Array.isArray(item)) return ''
         return resolveCharacterLayers(item[0], item[2], item[3], runtimeData.characterMap, runtimeData.characterFaceMap) || this.missingVisual('character', `${item[0]}|${item[2] || ''}|${item[3] || ''}`)
       }).filter(Boolean)
-      let singleOffset = 0
-      if (this.currentCharacters.length === 1 && Array.isArray(this.currentCharacters[0])) {
-        const charName = String(this.currentCharacters[0][0] || '')
-        if (Object.prototype.hasOwnProperty.call(spriteOffsets, charName)) singleOffset = Number(spriteOffsets[charName]) || 0
-      }
-      this.stageSingleStyle = { left: singleOffset + 'px' }
       this.applyStageLayout(this.stageLayout(imgs))
     } else this.clearStageCharacters()
   },
 
   clearStageCharacters() {
-    this.stageSingleStyle = { left: '0px' }
     this.applyStageLayout({ stageSingleBody: '', stageSingleFace: '', stageDuoLeftBody: '', stageDuoLeftFace: '', stageDuoRightBody: '', stageDuoRightFace: '', stageTrioLeftBody: '', stageTrioLeftFace: '', stageTrioCenterBody: '', stageTrioCenterFace: '', stageTrioRightBody: '', stageTrioRightFace: '' })
   },
 
@@ -627,7 +619,7 @@ export default {
 .cg-image { position: absolute; top: 0px; left: 0px; width: 212px; height: 520px; object-fit: contain; }
 .person-slot { position: absolute; }
 .person-layer { position: absolute; top: 0px; left: 0px; width: 100%; height: 100%; object-fit: contain; }
-.person-single { top: 6px; left: -18px; width: 248px; height: 514px; }
+.person-single { top: 6px; left: -69.4px; width: 350.7px; height: 514px; }
 .person-duo-left { bottom: -8px; left: -58px; width: 230px; height: 490px; }
 .person-duo-right { bottom: -8px; left: 58px; width: 230px; height: 490px; }
 .person-trio-left { bottom: -8px; left: -68px; width: 220px; height: 465px; }
@@ -673,7 +665,7 @@ export default {
   .background-vertical-track { width: 424px; height: 311px; }
   .background-vertical { width: 424px; height: 303px; object-fit: cover; }
   .cg-image { width: 212px; height: 303px; }
-  .person-single { top: 0px; left: -18px; width: 248px; height: 303px; }
+  .person-single { top: 0px; left: -66.5px; width: 345px; height: 303px; }
   .person-duo-left { bottom: -10px; left: -52px; width: 220px; height: 360px; }
   .person-duo-right { bottom: -10px; left: 54px; width: 220px; height: 360px; }
   .person-trio-left { bottom: -10px; left: -60px; width: 205px; height: 342px; }
