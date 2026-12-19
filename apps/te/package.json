@@ -1,0 +1,13 @@
+{
+  "name": "dimtotsu-te",
+  "private": true,
+  "version": "1.0.0",
+  "description": "ディメンション凸ラバース!! 小米手环10 简体中文移植：te",
+  "scripts": {
+    "build": "aiot build",
+    "start": "aiot start"
+  },
+  "devDependencies": {
+    "aiot-toolkit": "2.0.5"
+  }
+}

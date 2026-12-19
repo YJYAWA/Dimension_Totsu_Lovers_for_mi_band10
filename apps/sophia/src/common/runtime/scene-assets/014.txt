@@ -1,0 +1,1 @@
+{"characterMap": {"ST04B_A030||": "/common/sd/ST04B_A010.png", "ST04B_E030||": "/common/sd/ST04B_E030.png", "ST32C_D050||": "/common/sd/ST32C_D050.png", "ST34B_D020||": "/common/sd/ST34B_D020.png"}, "characterFaceMap": {}, "resourceManifest": {"paths": {"bg": {"BK103B": "/common/bg/BK103B.jpg", "BKL107A": "/common/bg/BK107A.jpg"}, "ev": {}, "sd": {}, "overlay": {}}}}

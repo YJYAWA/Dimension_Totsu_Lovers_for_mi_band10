@@ -1,0 +1,8 @@
+node_modules/
+build/
+dist/
+sign/
+.temp_*/
+__pycache__/
+*.pyc
+releases/*.rpk

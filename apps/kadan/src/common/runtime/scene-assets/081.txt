@@ -1,0 +1,1 @@
+{"characterMap": {"ST16A_A010||": "/common/sd/ST16A_A010.png"}, "characterFaceMap": {}, "resourceManifest": {"paths": {"bg": {"BK501A": "/common/bg/BK501A.jpg", "BKL501A": "/common/bg/BK501A.jpg"}, "ev": {}, "sd": {}, "overlay": {}}}}

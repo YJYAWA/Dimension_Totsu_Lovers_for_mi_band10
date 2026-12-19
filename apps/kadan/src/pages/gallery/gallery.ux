@@ -1,0 +1,104 @@
+<template>
+  <div class="page" @swipe="blockSystemBack">
+    <text class="page-title">CG鉴赏</text>
+    <div class="pager" if="{{pageCount > 1}}" @swipe="blockSystemBack">
+      <text class="pager-btn" @click="prevPage">上一页</text>
+      <text class="pager-label">{{page + 1}}/{{pageCount}}</text>
+      <text class="pager-btn" @click="nextPage">下一页</text>
+    </div>
+    <list class="content">
+      <list-item type="group" class="group-title-item" if="{{group}}"><text class="group-title">{{group.title}}</text></list-item>
+      <list-item type="thumb" class="thumb-row" for="{{rows}}">
+        <div class="thumb-cell" if="{{$item.leftTitle}}" @click="openItem($item.leftGroupId, $item.leftIndex)">
+          <image class="thumb" src="{{$item.leftSrc}}" if="{{$item.leftSrc}}"></image>
+          <text class="thumb-empty" if="{{!$item.leftSrc}}">暂无图像</text>
+          <text class="thumb-title">{{$item.leftTitle}}</text>
+        </div>
+        <div class="thumb-cell" if="{{$item.rightTitle}}" @click="openItem($item.rightGroupId, $item.rightIndex)">
+          <image class="thumb" src="{{$item.rightSrc}}" if="{{$item.rightSrc}}"></image>
+          <text class="thumb-empty" if="{{!$item.rightSrc}}">暂无图像</text>
+          <text class="thumb-title">{{$item.rightTitle}}</text>
+        </div>
+      </list-item>
+    </list>
+    <text class="back-btn" @click="back">返回</text>
+  </div>
+</template>
+
+<script>
+import router from '@system.router'
+import { getCgGroups } from '../../common/cg-catalog.js'
+
+const PAGE_SIZE = 12
+
+// 翻页做法参考 hamidashi 工程：每页 12 项（2 列 × 6 行），按页切片生成行数据；不分章节，全部 CG 共用一套分页。
+function makeRows(group, page) {
+  const start = page * PAGE_SIZE
+  const end = Math.min(start + PAGE_SIZE, group.items.length)
+  const rows = []
+  for (let index = start; index < end; index += 2) {
+    const left = group.items[index]
+    const right = group.items[index + 1]
+    rows.push({ leftGroupId: group.id, leftIndex: index, leftSrc: left.src, leftTitle: left.title, rightGroupId: group.id, rightIndex: index + 1, rightSrc: right ? right.src : '', rightTitle: right ? right.title : '' })
+  }
+  return rows
+}
+
+export default {
+  private: { group: null, rows: [], page: 0, pageCount: 1 },
+  onInit() {
+    const groups = getCgGroups()
+    this.group = groups[0] || null
+    if (!this.group) return
+    this.pageCount = Math.max(1, Math.ceil(this.group.items.length / PAGE_SIZE))
+    this.rows = makeRows(this.group, 0)
+  },
+  prevPage() {
+    if (this.page <= 0) return
+    this.page--
+    this.rows = makeRows(this.group, this.page)
+  },
+  nextPage() {
+    if (this.page >= this.pageCount - 1) return
+    this.page++
+    this.rows = makeRows(this.group, this.page)
+  },
+  openItem(groupId, index) { router.push({ uri: 'pages/cg-viewer', params: { groupId, index: String(index) } }) },
+  back() { router.back() },
+  blockSystemBack() {}
+}
+</script>
+
+<style>
+.page { width: 212px; height: 520px; overflow: hidden; background-color: #00001e; flex-direction: column; align-items: center; }
+.page-title { position: absolute; top: 0px; left: 0px; width: 212px; height: 44px; line-height: 44px; color: #e8f3ff; font-size: 27px; font-weight: bold; text-align: center; }
+.pager { position: absolute; top: 48px; left: 14px; width: 184px; height: 30px; flex-direction: row; justify-content: space-between; align-items: center; }
+.pager-btn { width: 56px; height: 30px; line-height: 30px; background-color: #b9e0fb; color: #0b2c47; font-size: 13px; font-weight: bold; text-align: center; border-radius: 8px; }
+.pager-label { color: #8fcff9; font-size: 15px; font-weight: bold; }
+.content { position: absolute; top: 84px; left: 8px; width: 196px; height: 384px; overflow: hidden; }
+.group-title-item { width: 196px; height: 26px; }
+.group-title { width: 196px; height: 26px; line-height: 26px; color: #8fcff9; font-size: 18px; font-weight: bold; }
+.thumb-row { width: 196px; height: 112px; margin-top: 6px; flex-direction: row; justify-content: space-between; }
+.thumb-cell { width: 94px; height: 112px; background-color: #000032; border: 1px solid #1c3f7a; border-radius: 8px; flex-direction: column; align-items: center; }
+.thumb { width: 90px; height: 84px; margin-top: 2px; object-fit: contain; }
+.thumb-empty { width: 90px; height: 84px; margin-top: 2px; line-height: 84px; color: #7e97c2; font-size: 13px; text-align: center; }
+.thumb-title { width: 90px; height: 22px; line-height: 22px; color: #d6e6fb; font-size: 13px; text-align: center; text-overflow: ellipsis; lines: 1; }
+.back-btn { position: absolute; bottom: 8px; left: 38px; width: 136px; height: 38px; line-height: 38px; color: #0b2c47; font-size: 18px; font-weight: bold; text-align: center; background-color: #b9e0fb; border-radius: 10px; }
+@media (shape: rect) {
+  .page { width: 212px; height: 303px; }
+  .page-title { height: 28px; line-height: 28px; font-size: 17px; }
+  .pager { top: 31px; height: 22px; }
+  .pager-btn { width: 50px; height: 22px; line-height: 22px; font-size: 11px; border-radius: 6px; }
+  .pager-label { font-size: 12px; }
+  .content { top: 58px; height: 212px; }
+  .group-title-item, .group-title { height: 18px; }
+  .group-title { line-height: 18px; font-size: 13px; }
+  .thumb-row { height: 68px; margin-top: 4px; }
+  .thumb-cell { height: 68px; border-radius: 6px; }
+  .thumb, .thumb-empty { height: 46px; }
+  .thumb-empty { line-height: 46px; font-size: 9px; }
+  .thumb-title { height: 15px; line-height: 15px; font-size: 9px; }
+  .back-btn { bottom: 3px; left: 38px; width: 136px; height: 26px; line-height: 26px; font-size: 14px; border-radius: 8px; }
+}
+@media (shape: circle) { .back-btn { bottom: 3px; left: 29px; width: 175px; height: 25px; line-height: 25px; font-size: 11px; border-radius: 8px; } }
+</style>

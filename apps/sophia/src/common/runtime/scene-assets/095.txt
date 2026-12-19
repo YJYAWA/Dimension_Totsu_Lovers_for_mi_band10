@@ -1,0 +1,1 @@
+{"characterMap": {"ST06B_B070||": "/common/sd/ST06B_B070.png"}, "characterFaceMap": {}, "resourceManifest": {"paths": {"bg": {}, "ev": {}, "sd": {}, "overlay": {}}}}

@@ -1,0 +1,1 @@
+{"characterMap": {}, "characterFaceMap": {}, "resourceManifest": {"paths": {"bg": {}, "ev": {"EV405A01": "/common/ev/EV405A01.jpg", "EV405B01": "/common/ev/EV405A01.jpg", "EV405C07": "/common/ev/EV405A01.jpg", "EV405D04": "/common/ev/EV405A01.jpg", "EV406A01": "/common/ev/EV406A01.jpg", "EV406C08": "/common/ev/EV406A01.jpg"}, "sd": {}, "overlay": {}}}}
