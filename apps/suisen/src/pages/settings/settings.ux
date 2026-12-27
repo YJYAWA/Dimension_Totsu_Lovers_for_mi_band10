@@ -9,6 +9,10 @@
       <text class="label size-label">文字大小 {{settings.textSize}}</text>
       <slider class="slider" min="20" max="36" step="2" value="{{settings.textSize}}" onchange="changeTextSize"></slider>
 
+      <text class="label size-label">立绘左右位置 {{settings.spriteOffset}}px</text>
+      <slider class="slider" min="-50" max="50" step="5" value="{{settings.spriteOffset}}" onchange="changeSpriteOffset"></slider>
+      <text class="hint">左右各 ±50px，步进 5px</text>
+
       <div class="preview-screen">
         <div class="preview-panel"></div>
         <text class="preview-name">【说话人】</text>
@@ -61,6 +65,7 @@ export default {
   },
   changeTextSpeed(event) { this.settings = Object.assign({}, this.settings, { textSpeed: event.progress }) },
   changeTextSize(event) { this.settings = Object.assign({}, this.settings, { textSize: event.progress }); this.setPreviewTextSize(event.progress) },
+  changeSpriteOffset(event) { this.settings = Object.assign({}, this.settings, { spriteOffset: event.progress }) },
   setAutoPlaySpeed(speed) { this.settings = Object.assign({}, this.settings, { autoPlaySpeed: speed }) },
   resetSettings() { this.settings = Object.assign({}, DEFAULT_READER_SETTINGS); this.setPreviewTextSize(this.settings.textSize) },
   setPreviewTextSize(size) {
@@ -97,9 +102,9 @@ export default {
 .speed-selected { background-color: #8fcff9; color: #0b2c47; }
 .preview-screen { position: relative; width: 212px; height: 104px; margin-top: 8px; }
 .preview-panel { position: absolute; top: 0px; left: 0px; width: 212px; height: 104px; background-color: rgba(0,0,45,0.92); border-radius: 12px 12px 0px 0px; }
-.preview-name { position: absolute; top: 8px; left: 10px; color: #8fcff9; font-size: 20px; font-weight: bold; }
+.preview-name { position: absolute; top: 8px; left: 10px; color: #ffff00; font-size: 20px; font-weight: bold; }
 .preview-scroll { position: absolute; top: 36px; left: 0px; width: 212px; height: 64px; overflow: hidden; }
-.preview-dialogue { width: 212px; color: #e8f3ff; font-weight: bold; line-height: 30px; }
+.preview-dialogue { width: 212px; color: #ffff00; font-weight: bold; line-height: 30px; }
 .preview-dialogue-small { font-size: 20px; }
 .preview-dialogue-medium { font-size: 24px; line-height: 34px; }
 .preview-dialogue-large { font-size: 28px; line-height: 38px; }

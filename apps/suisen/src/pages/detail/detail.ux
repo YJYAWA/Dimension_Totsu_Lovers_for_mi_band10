@@ -9,7 +9,7 @@
       </scroll>
       <image id="bg-static" class="background" src="{{Img}}" if="{{Img && !backgroundMode && !isCg}}" @touchstart="blockBackgroundTouch" @touchmove="blockBackgroundTouch" @touchend="blockBackgroundTouch"></image>
       <image class="cg-image" src="{{Img}}" if="{{Img && isCg}}" @swipe="blockSystemBack"></image>
-      <div class="person-slot person-single" if="{{stageSingleBody && !isFullScreenCg}}" @swipe="blockSystemBack"><image class="person-layer" src="{{stageSingleBody}}"></image><image class="person-layer" src="{{stageSingleFace}}" if="{{stageSingleFace}}"></image></div>
+      <div class="person-slot person-single" style="{{stageSingleSlotStyle}}" if="{{stageSingleBody && !isFullScreenCg}}" @swipe="blockSystemBack"><image class="person-layer" src="{{stageSingleBody}}"></image><image class="person-layer" src="{{stageSingleFace}}" if="{{stageSingleFace}}"></image></div>
       <div class="person-slot person-duo-left" if="{{stageDuoLeftBody && !isFullScreenCg}}" @swipe="blockSystemBack"><image class="person-layer" src="{{stageDuoLeftBody}}"></image><image class="person-layer" src="{{stageDuoLeftFace}}" if="{{stageDuoLeftFace}}"></image></div>
       <div class="person-slot person-duo-right" if="{{stageDuoRightBody && !isFullScreenCg}}" @swipe="blockSystemBack"><image class="person-layer" src="{{stageDuoRightBody}}"></image><image class="person-layer" src="{{stageDuoRightFace}}" if="{{stageDuoRightFace}}"></image></div>
       <div class="person-slot person-trio-left" if="{{stageTrioLeftBody && !isFullScreenCg}}" @swipe="blockSystemBack"><image class="person-layer" src="{{stageTrioLeftBody}}"></image><image class="person-layer" src="{{stageTrioLeftFace}}" if="{{stageTrioLeftFace}}"></image></div>
@@ -84,7 +84,7 @@ export default {
     Img: '', backgroundMode: '', isCg: false, isFullScreenCg: false, cgGroup: '', cgSrc: '', currentEvent: '',
     showText: '', typingText: '', character: '', settings: DEFAULT_READER_SETTINGS, textSize: 22,
     textSmall: true, textMedium: false, textLarge: false,
-    stageSingleBody: '', stageSingleFace: '', stageDuoLeftBody: '', stageDuoLeftFace: '', stageDuoRightBody: '', stageDuoRightFace: '', stageTrioLeftBody: '', stageTrioLeftFace: '', stageTrioCenterBody: '', stageTrioCenterFace: '', stageTrioRightBody: '', stageTrioRightFace: '', stageOverlayImage: '', sceneOverlayImage: '', centerOverlayImage: '', topRightOverlayImage: '',
+    stageSingleSlotStyle: { left: '-18px' }, stageSingleBody: '', stageSingleFace: '', stageDuoLeftBody: '', stageDuoLeftFace: '', stageDuoRightBody: '', stageDuoRightFace: '', stageTrioLeftBody: '', stageTrioLeftFace: '', stageTrioCenterBody: '', stageTrioCenterFace: '', stageTrioRightBody: '', stageTrioRightFace: '', stageOverlayImage: '', sceneOverlayImage: '', centerOverlayImage: '', topRightOverlayImage: '',
     currentBg: '', currentCharacters: null, currentSpeaker: '', fullText: '', autoPlay: false, autoPlayLabel: '自动播放：关', autoPlayTimer: 0,
     choices: [], dialogueVisible: false, showChoice: false, showEnd: false,
     chapter: 0, chapterLabel: '第1章', sceneProgress: '场景 1', menu: false, recovery: 0,
@@ -155,6 +155,7 @@ export default {
         this.autoPlay = Boolean(this.settings.autoPlay)
         this.autoPlayLabel = this.autoPlay ? '自动播放：开' : '自动播放：关'
         this.setTextSize(this.settings.textSize)
+        this.applySpriteOffset(this.settings.spriteOffset)
       } catch (error) {}
     }, fail: () => {} })
   },
@@ -455,6 +456,11 @@ export default {
     this.textMedium = this.textSize > 22 && this.textSize <= 30
     this.textLarge = this.textSize > 30
   },
+  applySpriteOffset(offset) {
+    const v = Number(offset) || 0
+    const clamped = Math.max(-50, Math.min(50, Math.round(v / 5) * 5))
+    this.stageSingleSlotStyle = { left: (-18 + clamped) + 'px' }
+  },
   stageLayout(imgs) {
     const layout = { stageSingleBody: '', stageSingleFace: '', stageDuoLeftBody: '', stageDuoLeftFace: '', stageDuoRightBody: '', stageDuoRightFace: '', stageTrioLeftBody: '', stageTrioLeftFace: '', stageTrioCenterBody: '', stageTrioCenterFace: '', stageTrioRightBody: '', stageTrioRightFace: '' }
     const count = imgs.length
@@ -631,10 +637,10 @@ export default {
 .menu-bar { width: 28px; height: 3px; background-color: #8fcff9; border-radius: 2px; }
 .menu-bar-middle, .menu-bar-bottom { margin-top: 4px; }
 .dialogue-panel { position: absolute; top: 326px; left: 0px; width: 212px; height: 194px; background-color: #000032; opacity: 0.10; border-radius: 18px 18px 0px 0px; }
-.character-name { position: absolute; top: 330px; left: 10px; width: 192px; font-size: 22px; color: #49535f; font-weight: bold; }
+.character-name { position: absolute; top: 330px; left: 10px; width: 192px; font-size: 22px; color: #ffff00; font-weight: bold; }
 .scroll { position: absolute; top: 360px; left: 5px; width: 202px; height: 152px; overflow: hidden; flex-wrap: wrap; }
 .dialogue-content { width: 100%; min-height: 174px; flex-direction: column; justify-content: flex-start; align-items: flex-start; }
-.dialogue-text { color: #49535f; font-weight: bold; width: 100%; text-align: left; line-height: 30px; }
+.dialogue-text { color: #ffff00; font-weight: bold; width: 100%; text-align: left; line-height: 30px; }
 .dialogue-text-small { font-size: 20px; }
 .dialogue-text-medium { font-size: 24px; line-height: 34px; }
 .dialogue-text-large { font-size: 28px; line-height: 38px; }
